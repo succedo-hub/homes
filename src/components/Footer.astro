@@ -2,6 +2,25 @@
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="container footer-callback">
+    <div>
+      <p class="eyebrow light">Snabb kontakt</p>
+      <h2>Vill du prata om ett samarbete eller ett behov i bolaget?</h2>
+      <p>Lämna din e-postadress eller ditt telefonnummer. Vi återkommer inom 24 timmar.</p>
+    </div>
+    <form class="footer-callback-form" action="https://formspree.io/f/xbgjrepy" method="POST" data-footer-callback>
+      <input type="hidden" name="_subject" value="Ny kontaktförfrågan från sidfoten på Homes.ax" />
+      <input type="hidden" name="formulartyp" value="Återuppringning från sidfoten" />
+      <label class="sr-only" for="footer-contact">E-postadress eller telefonnummer</label>
+      <div class="footer-callback-fields">
+        <input id="footer-contact" type="text" name="kontaktuppgift" required inputmode="text" placeholder="E-post eller telefonnummer" aria-describedby="footer-callback-help footer-callback-status" />
+        <button class="button button-light" type="submit">Kontakta mig</button>
+      </div>
+      <label class="honeypot" aria-hidden="true">Lämna detta fält tomt<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+      <p class="footer-callback-note" id="footer-callback-help">När du skickar godkänner du att Homes.ax kontaktar dig om din förfrågan. Läs vår <a href="/integritet">integritetspolicy</a>.</p>
+      <p class="footer-callback-status" id="footer-callback-status" aria-live="polite"></p>
+    </form>
+  </div>
   <div class="container footer-grid">
     <div><p class="footer-name"><img src="/brand/homes-ax-icon-light.svg" alt="" width="48" height="38" />Homes.ax</p><p>Digitala verktyg och tjänster för bostadsaktiebolag och fastighetsägare på Åland.</p></div>
     <div><h2>Tjänster</h2><a href="/for-bostadsaktiebolag">För bostadsaktiebolag</a><a href="/for-fastighetsagare">För fastighetsägare</a><a href="/koti-bo">Digital arbetsyta</a><a href="/tjanster">Alla tjänster</a><a href="/bolag-forvaltning">Bolag &amp; förvaltning</a></div>
@@ -10,3 +29,49 @@ const year = new Date().getFullYear();
   <div class="container disclaimer">Homes.ax är en tjänst från konsulterna på <a href="https://www.sprint.ax">Sprint Nordic</a>. Juridisk avtalspart: Succedo Invest &amp; Consulting Ab, FO-nummer 2496398-7, Mariehamn. Digitala verktyg och professionella tjänsteuppdrag har egna avtal, priser och villkor.</div>
   <div class="container copyright">© {year} Homes.ax · En tjänst från konsulterna på <a href="https://www.sprint.ax">Sprint Nordic</a>.</div>
 </footer>
+
+<script>
+  const callbackForm = document.querySelector<HTMLFormElement>('[data-footer-callback]');
+
+  if (callbackForm) {
+    const contactField = callbackForm.querySelector<HTMLInputElement>('[name="kontaktuppgift"]');
+    const submitButton = callbackForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = callbackForm.querySelector<HTMLElement>('.footer-callback-status');
+
+    callbackForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!contactField || !submitButton || !status) return;
+
+      const value = contactField.value.trim();
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const isPhone = /^[+()\d\s-]{6,}$/.test(value) && /\d/.test(value);
+
+      contactField.setCustomValidity(isEmail || isPhone ? '' : 'Ange en giltig e-postadress eller ett telefonnummer.');
+      if (!callbackForm.reportValidity()) return;
+
+      submitButton.disabled = true;
+      status.classList.remove('success', 'error');
+      status.textContent = 'Skickar…';
+
+      try {
+        const response = await fetch(callbackForm.action, {
+          method: 'POST',
+          body: new FormData(callbackForm),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Formuläret kunde inte skickas.');
+
+        callbackForm.reset();
+        status.classList.add('success');
+        status.textContent = 'Tack! Vi återkommer inom 24 timmar.';
+      } catch {
+        status.classList.add('error');
+        status.textContent = 'Något gick fel. Försök igen eller mejla info@homes.ax.';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    contactField?.addEventListener('input', () => contactField.setCustomValidity(''));
+  }
+</script>

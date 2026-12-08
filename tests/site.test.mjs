@@ -67,6 +67,23 @@ test('kontakt, om-sida och juridisk information följer nya inriktningen', async
   assert.match(about, /Mindre personberoende/i);
   assert.match(terms, /omfattar inte bostadsannonsering/i);
   assert.match(privacy, /tar inte längre emot eller publicerar bostadsannonser/i);
+  assert.match(privacy, /återuppringningsformuläret i sidfoten/i);
+});
+
+test('partnersidan välkomnar etablerade fastighetsaktörer', async () => {
+  const html = await read('/samarbeta/index.html');
+  for (const text of ['Komplettera, inte konkurrera', 'fastighetsförmedlare', 'mäklare', 'disponenter', 'digital plattform', 'Ett kraftfullt nätverk på Åland', 'Nya samarbeten']) assert.match(html, new RegExp(text, 'i'));
+});
+
+test('sidfoten erbjuder kontakt inom 24 timmar på alla centrala sidor', async () => {
+  const pages = ['/', '/for-bostadsaktiebolag/', '/for-fastighetsagare/', '/koti-bo/', '/tjanster/', '/samarbeta/', '/om-oss/', '/kontakt/', '/integritet/', '/villkor/'];
+  for (const page of pages) {
+    const html = await read(`${page}index.html`);
+    assert.match(html, /data-footer-callback/);
+    assert.match(html, /action="https:\/\/formspree\.io\/f\/xbgjrepy"/);
+    assert.match(html, /name="kontaktuppgift"/);
+    assert.match(html, /inom 24 timmar/i);
+  }
 });
 
 test('sitemap innehåller bolagssidor men inga annonsrutter', async () => {
