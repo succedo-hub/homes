@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; ogType?: 'website' | 'article'; schema?: Record<string, unknown> | Record<string, unknown>[]; }
-const { title, description, image = '/og-default.png', imageAlt = 'Homes.ax – bostäder, bolag och boendetjänster på Åland', noindex = false, ogType = 'website', schema } = Astro.props;
+const { title, description, image = '/og-default.png', imageAlt = 'Homes.ax – digitala verktyg och tjänster för bostadsaktiebolag på Åland', noindex = false, ogType = 'website', schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes('Homes.ax') ? title : `${title} | Homes.ax`;
 ---

@@ -1,7 +1,7 @@
 ---
 interface Props { audience?: 'housing-company' | 'property-owner' | 'general'; submitLabel?: string; }
 const { audience = 'housing-company', submitLabel = 'Boka en första genomgång' } = Astro.props;
-const subject = audience === 'property-owner' ? 'Förfrågan från fastighetsägare eller uthyrande bolag' : audience === 'general' ? 'Förfrågan om bolag och förvaltning' : 'Förfrågan om digital arbetsyta och bolagstjänster';
+const subject = audience === 'property-owner' ? 'Förfrågan från fastighetsägare eller uthyrande bolag' : audience === 'general' ? 'Förfrågan om ekonomi, administration och digitalt stöd' : 'Förfrågan om digital arbetsyta och tjänster för bostadsaktiebolag';
 const formType = audience === 'property-owner' ? 'fastighetsagare' : audience === 'general' ? 'bolag-forvaltning' : 'bostadsaktiebolag';
 ---
 <form class="contact-form" action="https://formspree.io/f/xbgjrepy" method="POST">
@@ -14,7 +14,7 @@ const formType = audience === 'property-owner' ? 'fastighetsagare' : audience ==
     <label><span>E-post <abbr title="obligatoriskt">*</abbr></span><input type="email" name="email" required autocomplete="email" /></label>
     {audience === 'property-owner' && <><label><span>Typ av fastigheter</span><input type="text" name="fastighetstyp" placeholder="Bostäder, lokaler eller båda" /></label><label><span>Antal lägenheter eller lokaler</span><input type="number" name="antal_enheter" min="1" max="10000" inputmode="numeric" /></label></>}
   </div>
-  <label><span>Vilket stöd söker ni? <abbr title="obligatoriskt">*</abbr></span><textarea name="meddelande" rows="6" required placeholder="Berätta kort om verksamheten, arbetssättet och vilka behov ni vill lösa."></textarea></label>
+  <label><span>Vilket stöd söker ni? <abbr title="obligatoriskt">*</abbr></span><textarea name="meddelande" rows="6" required placeholder="Berätta kort om verksamheten och om behovet gäller digital arbetsyta, bokföring, disponenttjänster, administration eller dokumentstöd."></textarea></label>
   <label class="consent-row"><input type="checkbox" name="integritet_godkand" value="Ja" required /><span>Jag godkänner att Succedo Invest &amp; Consulting Ab behandlar uppgifterna för att besvara förfrågan enligt <a href="/integritet">integritetspolicyn</a>. <abbr title="obligatoriskt">*</abbr></span></label>
   <label class="honeypot" aria-hidden="true">Lämna detta fält tomt<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
   <button class="button" type="submit">{submitLabel}</button>
