@@ -1,0 +1,28 @@
+---
+import { Bot, BriefcaseBusiness, FileArchive, Users } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyInquiryForm from '../components/CompanyInquiryForm.astro';
+---
+<BaseLayout title="Systemstöd och automation för disponenter på Åland | Homes.ax" description="Flowly.work, RelationRate, dokumenthantering, register och automatiserade arbetsflöden för disponenter och fastighetsförvaltare på Åland.">
+  <div class="container breadcrumb"><a href="/">Start</a><span aria-hidden="true">/</span><span>Disponenter</span></div>
+  <section class="page-hero company-hero"><div class="container"><p class="eyebrow light">För disponenter och fastighetsförvaltare</p><h1>Skala servicen utan att tappa kontrollen.</h1><p class="lead">Homes.ax hjälper disponenter att standardisera arbetsflöden, samla dokument och register samt följa kundrelationerna med Flowly.work och RelationRate.</p><div class="button-row"><a class="button button-light" href="#kontakt">Diskutera ert arbetssätt</a><a class="button button-ghost-light" href="https://flowly.work" rel="noopener">Se Flowly.work</a></div></div></section>
+
+  <section class="section"><div class="container"><div class="section-heading-row"><div><p class="eyebrow">En plattform runt kunduppdraget</p><h2>Mer enhetlig leverans. Bättre överblick.</h2></div><p class="section-aside">Flowly.work kan komplettera ekonomi- och fastighetssystemen med arbetsflöden, dokument, register och relationsuppföljning.</p></div><div class="company-services-grid">
+    <article><BriefcaseBusiness size={50} stroke-width={1.35} /><h3>Flera bolag i samma struktur</h3><p>Skapa en konsekvent arbetsmodell för kunder, fastigheter, kontakter, aktiviteter och ansvar.</p></article>
+    <article><FileArchive size={50} stroke-width={1.35} /><h3>Dokument och överlämningar</h3><p>Samla handlingar och beslut nära arbetet så att uppdraget inte blir beroende av enskilda inkorgar.</p></article>
+    <article><Users size={50} stroke-width={1.35} /><h3>RelationRate för kundrelationen</h3><p>Följ nöjdhet, förtroende och engagemang hos styrelser och andra kundkontakter över tid.</p></article>
+    <article><Bot size={50} stroke-width={1.35} /><h3>Automatiserad uppföljning</h3><p>Låt påminnelser, återkommande aktiviteter och informationsinsamling ske med mindre handpåläggning.</p></article>
+  </div></div></section>
+
+  <section class="section section-soft"><div class="container split-copy"><div><p class="eyebrow">Processförbättring</p><h2>Gör det bästa arbetssättet repeterbart.</h2></div><div class="prose"><p>Vi kartlägger hur ett uppdrag startar, drivs och följs upp. Tillsammans identifierar vi var väntetider, dubbelarbete eller otydliga överlämningar uppstår.</p><p>Därefter bygger vi en gemensam arbetsmodell i systemstödet, med tydliga roller och utrymme för de variationer som varje kund kräver.</p></div></div></section>
+
+  <section class="section"><div class="container role-grid">
+    <article><p class="eyebrow">Data</p><h2>Register som går att lita på.</h2><p>Strukturera bolag, fastigheter, lägenheter, kontakter och andra centrala uppgifter för bättre sökbarhet och uppföljning.</p></article>
+    <article><p class="eyebrow">Relation</p><h2>Fånga signalerna tidigt.</h2><p>RelationRate ger ett gemensamt mått på hur kunderna upplever service, förtroende och engagemang.</p></article>
+    <article><p class="eyebrow">Utveckling</p><h2>Prioritera med fakta.</h2><p>Kombinera relationsdata och operativ uppföljning för att välja förbättringar som märks för både teamet och kunden.</p></article>
+  </div></section>
+
+  <section class="section company-principle"><div class="container split-copy"><div><p class="eyebrow light">Komplettera befintliga system</p><h2>Ingen onödig omstart.</h2></div><div class="prose"><p>Flowly.work behöver inte ersätta fungerande ekonomi- eller fastighetssystem. Plattformen kan bli lagret för arbetsflöden, dokument, register, relationer och uppföljning runt dem.</p><div class="button-row"><a class="button button-light" href="https://flowly.work" rel="noopener">Besök Flowly.work</a><a class="button button-ghost-light" href="https://relationrate.com" rel="noopener">Besök RelationRate</a></div></div></div></section>
+
+  <section class="section section-soft" id="kontakt"><div class="container form-layout"><div><p class="eyebrow">Första genomgången</p><h2>Vilket moment tar mest tid i dag?</h2><p class="lead">Beskriv teamet, kunduppdragen och ett återkommande flöde som ni vill förenkla eller automatisera.</p></div><CompanyInquiryForm audience="property-manager" submitLabel="Boka en genomgång" /></div></section>
+</BaseLayout>

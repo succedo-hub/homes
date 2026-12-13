@@ -1,0 +1,22 @@
+---
+import { Bot, FileArchive, Users, Workflow } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyInquiryForm from '../components/CompanyInquiryForm.astro';
+---
+<BaseLayout title="Systemstöd för fastighetsförmedlare på Åland | Homes.ax" description="RelationRate, kunduppföljning, dokumentflöden, processförbättring och automation för fastighetsförmedlare och mäklarföretag på Åland.">
+  <div class="container breadcrumb"><a href="/">Start</a><span aria-hidden="true">/</span><span>Fastighetsförmedlare</span></div>
+  <section class="page-hero company-hero"><div class="container"><p class="eyebrow light">För fastighetsförmedlare och mäklarföretag</p><h1>Stärk kundresan runt varje förmedlingsuppdrag.</h1><p class="lead">Homes.ax kompletterar etablerade förmedlare med RelationRate, digitala arbetsflöden, dokumentstruktur och automation – utan att konkurrera om förmedlingsuppdraget.</p><div class="button-row"><a class="button button-light" href="#kontakt">Diskutera ett samarbete</a><a class="button button-ghost-light" href="https://relationrate.com" rel="noopener">Se RelationRate</a></div></div></section>
+
+  <section class="section"><div class="container"><div class="section-heading-row"><div><p class="eyebrow">Komplettera, inte konkurrera</p><h2>Mer värde före, under och efter affären.</h2></div><p class="section-aside">Förmedlaren behåller kundrelationen och förmedlingsuppdraget. Homes.ax tillför teknik och utvecklingsstöd.</p></div><div class="company-services-grid">
+    <article><Users size={50} stroke-width={1.35} /><h3>RelationRate</h3><p>Mät nöjdhet, förtroende och engagemang hos säljare, köpare och andra kontakter genom kundresan.</p></article>
+    <article><Workflow size={50} stroke-width={1.35} /><h3>Arbetsflöden och överlämningar</h3><p>Standardisera återkommande aktiviteter och skapa tydlighet när ett ärende går mellan roller eller system.</p></article>
+    <article><FileArchive size={50} stroke-width={1.35} /><h3>Dokumentstruktur</h3><p>Samla mallar, underlag och intern dokumentation i en sökbar struktur med tydliga behörigheter.</p></article>
+    <article><Bot size={50} stroke-width={1.35} /><h3>Automation</h3><p>Automatisera påminnelser, återkoppling och informationsinsamling runt uppdraget där det skapar verklig nytta.</p></article>
+  </div></div></section>
+
+  <section class="section section-soft"><div class="container split-copy"><div><p class="eyebrow">RelationRate</p><h2>Vet ni hur kunden faktiskt upplevde processen?</h2></div><div class="prose"><p>RelationRate gör relationskvaliteten synlig genom att följa nöjdhet, förtroende och engagemang över tid. Det ger ledningen ett gemensamt underlag för coaching, processutveckling och kundvård.</p><p>Återkopplingen kan kopplas till verksamhetsställe, team eller andra relevanta dimensioner utan att den operativa vardagen behöver bli tyngre.</p><a class="text-link" href="https://relationrate.com" rel="noopener">Läs mer på RelationRate.com</a></div></div></section>
+
+  <section class="section company-principle"><div class="container split-copy"><div><p class="eyebrow light">Samarbetsmodell</p><h2>Bygg vidare på det ni redan gör bra.</h2></div><div class="prose"><p>Vi kartlägger ett prioriterat flöde, kompletterar befintliga system och inför en lösning tillsammans med organisationen. Roller, dataansvar och kommersiella villkor definieras före start.</p><p>Ett samarbete kan börja med RelationRate, ett internt arbetsflöde eller ett avgränsat automationsbehov.</p><a class="button button-light" href="/samarbeta">Se fler samarbetsmodeller</a></div></div></section>
+
+  <section class="section section-soft" id="kontakt"><div class="container form-layout"><div><p class="eyebrow">Första kontakten</p><h2>Var tappar kundresan fart i dag?</h2><p class="lead">Beskriv organisationen och ett moment i kunduppföljningen, dokumentflödet eller den interna processen som ni vill förbättra.</p></div><CompanyInquiryForm audience="broker" submitLabel="Diskutera ett upplägg" /></div></section>
+</BaseLayout>

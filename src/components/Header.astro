@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const links = [
-  ['/for-bostadsaktiebolag', 'Bostadsaktiebolag'], ['/for-fastighetsagare', 'Fastighetsägare'], ['/koti-bo', 'Digital arbetsyta'], ['/tjanster', 'Tjänster'], ['/kontakt', 'Kontakt']
+  ['/for-fastighetsagare', 'Fastighetsägare'], ['/for-disponenter', 'Disponenter'], ['/for-fastighetsformedlare', 'Förmedlare'], ['/tjanster', 'Tjänster'], ['https://flowly.work', 'Flowly.work'], ['/kontakt', 'Kontakt']
 ] as const;
 ---
 <header class="site-header">
@@ -14,7 +14,7 @@ const links = [
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" /> <span>Meny</span></button>
     <nav id="nav" aria-label="Huvudmeny">
-      {links.map(([href, label]) => <a class:list={{ 'nav-featured': href === '/kontakt' }} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      {links.map(([href, label]) => <a class:list={{ 'nav-featured': href === '/kontakt' }} href={href} rel={href.startsWith('http') ? 'noopener' : undefined} aria-current={!href.startsWith('http') && path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
   </div>
 </header>

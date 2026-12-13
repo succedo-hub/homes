@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { ChartNoAxesCombined, Database, FileArchive, Gauge, ListChecks, Users } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import flowlyRelationRate from '../assets/product/flowly-relationrate.png';
+const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Flowly.work', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'Flexibelt systemstöd för relationer, aktiviteter, dokument, register, rapportering och automation.', url: 'https://flowly.work' };
+---
+<BaseLayout title="Flowly.work för fastighetsbranschen | Homes.ax" description="Flowly.work samlar RelationRate, aktiviteter, dokument, register och rapportering för fastighetsägare, disponenter och fastighetsförmedlare." schema={schema}>
+  <div class="container breadcrumb"><a href="/">Start</a><span aria-hidden="true">/</span><span>Flowly.work</span></div>
+  <section class="page-hero company-hero"><div class="container"><p class="eyebrow light">Systemstöd som följer verksamheten</p><h1>Flowly.work samlar flöden, information och relationer.</h1><p class="lead">En flexibel plattform för aktiviteter, dokument, register, rapportering och RelationRate – konfigurerad efter hur organisationen faktiskt arbetar.</p><div class="button-row"><a class="button button-light" href="https://flowly.work" rel="noopener">Besök Flowly.work</a><a class="button button-ghost-light" href="/kontakt">Diskutera ett införande</a></div></div></section>
+
+  <section class="section"><div class="container company-product-layout"><div><p class="eyebrow">RelationRate i Flowly.work</p><h2>Fånga signalerna bakom kundrelationen.</h2><p class="lead">RelationRate synliggör nöjdhet, förtroende och engagemang och gör utvecklingen möjlig att följa över tid.</p><ul class="check-list"><li>Samla återkoppling via länk eller QR-kod</li><li>Följ nyckeltal över tid och mellan verksamhetsställen</li><li>Analysera svar och prioritera förbättringar</li><li>Koppla insikter till aktiviteter och ansvar</li></ul><a class="button" href="https://relationrate.com" rel="noopener">Läs mer om RelationRate</a></div><figure class="product-shot product-shot-wide flowly-shot"><Image src={flowlyRelationRate} alt="Flowly.work med RelationRate och nyckeltal för nöjdhet, förtroende och engagemang" widths={[760, 1200, 1800]} sizes="(max-width: 1100px) 100vw, 60vw" format="webp" quality={88} loading="eager" /><figcaption>RelationRate i Flowly.work. Bilden innehåller demonstrationsdata.</figcaption></figure></div></section>
+
+  <section class="section section-soft"><div class="container"><div class="section-heading-row"><div><p class="eyebrow">Plattformens byggstenar</p><h2>En gemensam grund som går att utveckla.</h2></div><p class="section-aside">Exakt funktion och konfiguration anpassas efter organisationens behov och avtal.</p></div><div class="company-services-grid product-capabilities">
+    <article><ListChecks size={50} stroke-width={1.35} /><h3>Aktiviteter och ansvar</h3><p>Planera, fördela och följ upp arbete med tydliga ägare och deadlines.</p></article>
+    <article><Users size={50} stroke-width={1.35} /><h3>RelationRate</h3><p>Mät och följ nöjdhet, förtroende och engagemang i viktiga relationer.</p></article>
+    <article><Database size={50} stroke-width={1.35} /><h3>Register</h3><p>Strukturera kunder, bolag, fastigheter, kontakter och andra verksamhetsdata.</p></article>
+    <article><FileArchive size={50} stroke-width={1.35} /><h3>Dokumenthantering</h3><p>Samla dokument nära arbetsflödet med sökbarhet och relevant åtkomst.</p></article>
+    <article><ChartNoAxesCombined size={50} stroke-width={1.35} /><h3>Analys och rapporter</h3><p>Skapa överblick över aktivitet, relationer och verksamhetens utveckling.</p></article>
+    <article><Gauge size={50} stroke-width={1.35} /><h3>Automation</h3><p>Låt återkommande steg, påminnelser och uppföljningar ske automatiskt.</p></article>
+  </div></div></section>
+
+  <section class="section company-principle"><div class="container split-copy"><div><p class="eyebrow light">Införande med Homes.ax</p><h2>Plattformen blir värdefull först när arbetssättet fungerar.</h2></div><div class="prose"><p>Homes.ax hjälper fastighetsbranschens aktörer med processkartläggning, kravbild, konfiguration, informationsstruktur, migrering och användarintroduktion.</p><p>Vi kan börja med ett avgränsat flöde och utveckla lösningen stegvis utifrån effekt och användning.</p><a class="button button-light" href="/kontakt">Boka en genomgång</a></div></div></section>
+</BaseLayout>
